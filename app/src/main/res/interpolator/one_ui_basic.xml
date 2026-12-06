@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Samsung One UI "Basic motion": "One UI Basic Path Interpolator (One UI basic motion values) [0.22, 0.25, 0.00, 1.00]"
+     (developer.samsung.com/one-ui/motion/basic.html, read 2026-11-30). Same curve as Ui.basic() in code. -->
+<pathInterpolator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:controlX1="0.22" android:controlY1="0.25" android:controlX2="0" android:controlY2="1" />

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 3.8 phone files: open_with / share_file hand a content address to the app the person picks (FileProvider). -->
+<paths>
+    <external-path name="storage" path="." />
+</paths>

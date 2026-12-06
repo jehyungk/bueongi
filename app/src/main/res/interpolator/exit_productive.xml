@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- IBM Carbon exit easing, productive: cubic-bezier(0.2, 0, 1, 0.9); "Use exit-easing when removing elements from view,
+     such as closing a modal or toaster." (carbondesignsystem.com motion overview, read 2026-11-30). -->
+<pathInterpolator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:controlX1="0.2" android:controlY1="0" android:controlX2="1" android:controlY2="0.9" />

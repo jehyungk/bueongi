@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pill button (stop). One UI "Buttons": "Use a gray background for moderate emphasis, and apply a colored background
+     for a high level of emphasis." No shadow (One UI "Visual depth": shadows light, not 3D). -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="@color/ripple">
+    <item>
+        <selector>
+            <item android:state_enabled="false">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/surface_high" />
+                    <corners android:radius="999dp" />
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/stop" />
+                    <corners android:radius="999dp" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+</ripple>

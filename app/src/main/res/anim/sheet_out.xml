@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home sheet leaves downwards: 240ms (Carbon moderate-02) on Carbon's exit curve. -->
+<translate xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="240" android:fromYDelta="0" android:toYDelta="100%"
+    android:interpolator="@interpolator/exit_productive" />

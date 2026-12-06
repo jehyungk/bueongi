@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- 1.0: no platform action bar; each screen draws its own title, so it is not shown twice.
+         1.1: our own colour roles (values/colors.xml, values-night/colors.xml) on top of DeviceDefault.DayNight,
+         so light and dark still follow the phone setting. Android "Themes": "Create a custom theme to use as a fallback if
+         dynamic is not available." Buttons and text fields get one shared look from the styles below. -->
+    <style name="AppTheme" parent="@android:style/Theme.DeviceDefault.DayNight">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="android:colorPrimary">@color/primary</item>
+        <item name="android:colorAccent">@color/primary_text</item>
+        <item name="android:colorControlActivated">@color/primary_text</item>
+        <item name="android:colorControlNormal">@color/on_surface_var</item>
+        <item name="android:colorControlHighlight">@color/ripple</item>
+        <item name="android:textColorPrimary">@color/on_surface</item>
+        <item name="android:textColorSecondary">@color/on_surface_var</item>
+        <item name="android:textColorHint">@color/on_surface_var</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">@bool/light_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/light_bars</item>
+        <item name="android:buttonStyle">@style/PillButton</item>
+        <item name="android:editTextStyle">@style/RoundField</item>
+        <item name="android:textViewStyle">@style/Words</item>
+        <item name="android:checkboxStyle">@style/WordsCheck</item>
+        <item name="android:radioButtonStyle">@style/WordsRadio</item>
+        <!-- Every AlertDialog (menus are AlertDialog lists here) takes the Material 3 dialog look below. -->
+        <item name="android:alertDialogTheme">@style/M3Dialog</item>
+    </style>
+
+    <!-- Korean wraps at spaces, not in the middle of a word. LineBreakConfig reference: LINE_BREAK_WORD_STYLE_PHRASE "results in
+         text wrapping only on meaningful words" (API 33+; older phones ignore it). -->
+    <style name="Words" parent="@android:style/Widget.DeviceDefault.TextView">
+        <item name="android:lineBreakWordStyle" tools:targetApi="33">phrase</item>
+    </style>
+    <style name="WordsCheck" parent="@android:style/Widget.DeviceDefault.CompoundButton.CheckBox">
+        <item name="android:lineBreakWordStyle" tools:targetApi="33">phrase</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="WordsRadio" parent="@android:style/Widget.DeviceDefault.CompoundButton.RadioButton">
+        <item name="android:lineBreakWordStyle" tools:targetApi="33">phrase</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="PillButton" parent="@android:style/Widget.DeviceDefault.Button">
+        <item name="android:background">@drawable/btn_tonal</item>
+        <item name="android:textColor">@color/btn_on_surface</item>
+        <!-- Label large (14sp, medium) from the Material 3 type scale; 48dp tall = the touch target ("at least
+             48dpx48dp"); 16dp side padding (M3 buttons spec: small button padding "24dp ... Not recommended. Use 16dp"). -->
+        <item name="android:textSize">14sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:lineBreakWordStyle" tools:targetApi="33">phrase</item>
+    </style>
+
+    <style name="RoundField" parent="@android:style/Widget.DeviceDefault.EditText">
+        <item name="android:background">@drawable/field_bg</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:textColorHint">@color/on_surface_var</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+        <item name="android:lineBreakWordStyle" tools:targetApi="33">phrase</item>
+    </style>
+
+    <!-- ===== Material 3 dialogs and the lists in them =====
+         Material 3 dialogs spec (m3.material.io/components/dialogs/specs, read 2026-11-30): "Container shape 28dp corner
+         radius", width "Min 280dp; Max 560dp", "Top/Left/right/bottom padding 24dp", "Padding between buttons 8dp", colour
+         roles surface container high, on surface (headline), on surface variant (supporting text), primary (button label).
+         Type: Material 3 type scale tokens (read the same day) - headline small 24sp for the title, body medium 14sp for the
+         text, label large 14sp medium for the buttons; line heights use the "Medium (~7% taller)" language height the
+         type page gives for Korean. List rows follow the baseline menu spec: "List item height 48dp".
+         DialogParent is the light platform alert dialog here and the dark one in values-night. -->
+    <style name="DialogParent" parent="@android:style/Theme.DeviceDefault.Light.Dialog.Alert" />
+    <style name="M3Dialog" parent="DialogParent">
+        <item name="android:windowBackground">@drawable/dialog_m3</item>
+        <item name="android:windowMinWidthMinor">100%</item>
+        <item name="android:windowMinWidthMajor">65%</item>
+        <item name="android:colorBackground">@color/surface_container_high</item>
+        <item name="android:colorPrimary">@color/primary</item>
+        <item name="android:colorAccent">@color/primary_text</item>
+        <item name="android:colorControlActivated">@color/primary_text</item>
+        <item name="android:colorControlHighlight">@color/ripple</item>
+        <item name="android:textColorPrimary">@color/on_surface</item>
+        <item name="android:textColorSecondary">@color/on_surface_var</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:dialogPreferredPadding">24dp</item>
+        <item name="android:windowTitleStyle">@style/M3DialogTitle</item>
+        <item name="android:textAppearanceListItemSmall">@style/TextAppearance.M3.BodyLarge</item>
+        <item name="android:listPreferredItemHeightSmall">48dp</item>
+        <item name="android:listPreferredItemPaddingStart">24dp</item>
+        <item name="android:listPreferredItemPaddingEnd">24dp</item>
+        <item name="android:buttonBarButtonStyle">@style/M3DialogButton</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/M3DialogButton</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/M3DialogButton</item>
+        <item name="android:buttonBarNeutralButtonStyle">@style/M3DialogButton</item>
+        <item name="android:textViewStyle">@style/Words</item>
+        <item name="android:editTextStyle">@style/RoundField</item>
+    </style>
+    <style name="M3DialogTitle" parent="@android:style/TextAppearance.DeviceDefault.DialogWindowTitle">
+        <item name="android:textAppearance">@style/TextAppearance.M3.HeadlineSmall</item>
+        <!-- the parent text appearance sets 20sp directly, which wins over textAppearance: headline small set here too -->
+        <item name="android:textSize">24sp</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:lineBreakWordStyle" tools:targetApi="33">phrase</item>
+    </style>
+    <style name="M3DialogButton" parent="@android:style/Widget.DeviceDefault.Button.Borderless.Colored">
+        <item name="android:textAppearance">@style/TextAppearance.M3.LabelLarge</item>
+        <item name="android:textColor">@color/primary_text</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+    </style>
+    <!-- Material 3 type scale roles used above (size / weight; line height for Korean set in code by Ui.type). -->
+    <style name="TextAppearance.M3.HeadlineSmall" parent="@android:style/TextAppearance.DeviceDefault">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+    <style name="TextAppearance.M3.BodyLarge" parent="@android:style/TextAppearance.DeviceDefault">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/on_surface</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+    <style name="TextAppearance.M3.LabelLarge" parent="@android:style/TextAppearance.DeviceDefault">
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <!-- 1.2 home sheet: rises in 400ms on the One UI basic curve, leaves in 240ms on Carbon's exit curve (res/anim). -->
+    <style name="SheetMotion">
+        <item name="android:windowEnterAnimation">@anim/sheet_in</item>
+        <item name="android:windowExitAnimation">@anim/sheet_out</item>
+    </style>
+</resources>

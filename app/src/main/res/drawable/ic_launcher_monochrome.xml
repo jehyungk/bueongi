@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed (one colour) app icon: the same eagle-owl the light forms (ShapeWords.OWL moved into the
+     108 dp box by icon/make_owl_icon.py), with the icon's eyes and beak: body, wing lines and beak cut out, eye sockets cut
+     out with the pupils left in (even-odd). Inside the 66 dp safe zone; the system tints it with the wallpaper colour
+     ("the system uses the coloring of the user's chosen wallpaper and theme to determine the tint color"). One colour,
+     not photo-like light: a tinted layer cannot hold it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+        android:pathData="M54,38.46C56.83,37.9 59.65,37.33 61.91,36.77C63.61,33.38 66.43,29.99 70.95,27.16C69.82,31.12 68.12,34.51 67,37.9C69.82,41.29 70.39,45.81 69.25,49.76C72.08,53.72 73.21,59.37 72.65,65.02C72.08,71.23 68.12,76.32 63.04,78.58L60.22,80.84L57.96,79.14L55.7,80.84L54,79.14L52.31,80.84L50.05,79.14L47.79,80.84L44.96,78.58C39.88,76.32 35.92,71.23 35.36,65.02C34.79,59.37 35.92,53.72 38.75,49.76C37.62,45.81 38.18,41.29 41.01,37.9C39.88,34.51 38.18,31.12 37.05,27.16C41.57,29.99 44.4,33.38 46.09,36.77C48.92,37.33 51.18,37.9 54,38.46ZM67.56,54.28C70.95,59.93 70.95,67.84 66.43,75.19L65.53,74.62C69.25,67.84 69.25,60.5 66.66,54.85ZM40.44,54.28C37.05,59.93 37.05,67.84 41.57,75.19L42.47,74.62C38.75,67.84 38.75,60.5 41.34,54.85ZM42.36,45.81a5.42,5.42 0 1,0 10.85,0a5.42,5.42 0 1,0 -10.85,0ZM45.58,45.81a2.2,2.2 0 1,0 4.41,0a2.2,2.2 0 1,0 -4.41,0ZM54.79,45.81a5.42,5.42 0 1,0 10.85,0a5.42,5.42 0 1,0 -10.85,0ZM58.01,45.81a2.2,2.2 0 1,0 4.41,0a2.2,2.2 0 1,0 -4.41,0ZM52.19,51.8L55.81,51.8L54,55.75Z" />
+</vector>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The line height a text was given (Ui.lead), kept so it can be set again after its typeface changes. -->
+    <item name="lead_px" type="id" />
+</resources>

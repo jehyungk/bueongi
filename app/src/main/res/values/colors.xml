@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Colour roles for the plain-view screens. Light here, dark in values-night.
+  Android "Android color for mobile design": "build a light and dark color scheme" and "Assign colors with tokens to
+  indicate the element's color role" (not hard-coded values in each screen).
+  Hues come from our own earth-pigment palette; every text pair was
+  measured with the WCAG contrast formula.
+-->
+<resources>
+    <!-- 1.3: roles from one source colour, our ochre #B97F2B, by tone like Material 3 ("A single source color is used to
+         generate five key colors, which are used to make tonal palettes"; primary tone 40 / on primary 100 in light).
+         Made with our own tonal palette script; tone = CIELAB L*, our approximation of Material 3 tonal palettes. -->
+    <color name="bg">#FFF8F2</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_high">#EDE0D4</color>
+    <!-- Material 3 "surface container high" (neutral tone 92, same maths as the tones above), the dialog
+         container role on the dialogs spec page (m3.material.io/components/dialogs/specs, read 2026-11-30). -->
+    <color name="surface_container_high">#EEE7E1</color>
+    <color name="on_surface">#1F1B16</color>
+    <color name="on_surface_var">#4F453B</color>
+    <color name="outline">#80756A</color>
+    <color name="divider">#EDE0D4</color>
+    <color name="primary">#845401</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_text">#845401</color>
+    <color name="primary_container">#FEDDB9</color>
+    <color name="on_primary_container">#281900</color>
+    <color name="stop">#B3321F</color>
+    <color name="on_stop">#FFFFFF</color>
+    <color name="ripple">#1F1F1B16</color>
+    <color name="viewfinder">#2A2122</color>
+    <color name="on_viewfinder">#E9DED6</color>
+    <!-- Icon tiles: the same in light and dark (One UI "Color system and usage": functional colours stay the same in both
+         modes). White glyph on each is at least 4.6:1. -->
+    <color name="tile_ask">#9C6A1E</color>
+    <color name="tile_handover">#7B4B2A</color>
+    <color name="tile_code">#4A4252</color>
+    <color name="tile_interp">#3D7356</color>
+    <color name="tile_camera">#B23E1E</color>
+    <color name="tile_task">#3B6A8C</color>
+    <color name="tile_meter">#8A5A12</color>
+    <color name="tile_settings">#665850</color>
+    <color name="tile_parts">#4E5B69</color>
+    <color name="tile_call">#3D7356</color>
+    <color name="tile_map">#3B6A8C</color>
+    <color name="tile_control">#4A4252</color>
+    <!-- App icon (owl): the dark page the light lives on, lit a little at the middle by the light's haze. Two
+         analogous warm darks (One UI "Icon color": gradients of "3 or fewer analogous colors"); not themed by day/night. -->
+    <color name="icon_owl_mid">#3A2E20</color>
+    <color name="icon_owl_edge">#1A1612</color>
+    <!-- 1.4 particle light: amber and lapis glass beads, as in a real bead installation; colour does not change with depth (depth changes blur and brightness). Deeper on the light page so they read. -->
+    <color name="orb_amber">#B4741F</color>
+    <color name="orb_lapis">#3A57B8</color>
+    <color name="ok">#2F7D57</color>
+</resources>

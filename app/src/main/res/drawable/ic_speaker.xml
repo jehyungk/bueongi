@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Our own line icon: 24dp grid, 2dp round strokes, one style for the whole app (Android "Themes": "Utilize the same icon style throughout your app"). Tinted in code. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" android:pathData="M4.5,9h3.5l4.5,-4v14l-4.5,-4h-3.5zM15.5,9.5a3.5,3.5 0,0 1,0 5M18,7a7,7 0,0 1,0 10"/>
+</vector>

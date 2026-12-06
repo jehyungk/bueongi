@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dialog container after the Material 3 dialogs spec (m3.material.io/components/dialogs/specs, read
+     2026-11-30): "Container shape 28dp corner radius", colour role "Surface container high". The 16dp outer margin is the
+     platform Material dialog's own (the spec page gives inner padding only). -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android" android:inset="16dp">
+    <shape android:shape="rectangle">
+        <corners android:radius="28dp" />
+        <solid android:color="@color/surface_container_high" />
+    </shape>
+</inset>

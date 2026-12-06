@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home sheet rises from the bottom edge: 400ms (our UI motion sample's card open, Carbon slow-01 "Large expansion"),
+     within Samsung's "should never exceed 500 ms", on the One UI basic curve. -->
+<translate xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="400" android:fromYDelta="100%" android:toYDelta="0"
+    android:interpolator="@interpolator/one_ui_basic" />

@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- v0.2: camera that sees and speaks. CAMERA is asked only when the person presses
+         "카메라 켜기" (permissions guide: ask in context). INTERNET only for the one photo sent to
+         api.anthropic.com with the person's own key. (3.8 declares every phone permission further down.) -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- v0.3: interpreter. RECORD_AUDIO is asked only when a speak button is pressed; ACCESS_NETWORK_STATE
+         to choose online (Claude) or on-device translation. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+    <!-- TextToSpeech reference: apps targeting Android 11+ declare the TTS_SERVICE query. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <!-- 1.1 code task: to name the app the person shared the line to ("클로드에 넘겼어요"), the share targets must be
+             visible (package visibility: declare the intent in <queries>). -->
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+            <data android:mimeType="text/plain" />
+        </intent>
+        <!-- 2.0: find an app by its name to open it ("Declaring package visibility needs": queries by intent). -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <!-- 2.7 map router: open the Google Earth app alone (package visibility, getLaunchIntentForPackage). -->
+        <package android:name="com.google.earth" />
+        <!-- SpeechRecognizer reference: apps targeting Android 11+ declare the RecognitionService query. -->
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
+    <!--
+      v0.1 notes kept below (other parts still declare nothing). Each part lists what it would need later
+      (from the Android permission guides and Play policy):
+        Call     : dialer or call-screening role via RoleManager (user consent); READ_CALL_LOG only as default handler (Play policy)
+                   Call audio capture is NOT possible: CAPTURE_AUDIO_OUTPUT is system-only.
+        Camera   : CAMERA, asked at runtime
+        Map      : none yet (opens the map makers' own apps; no tiles in this app)
+        Interpret: RECORD_AUDIO, asked at runtime (declared in v0.3)
+        Control  : AccessibilityService turned on by the user in Settings; fixed human-written steps only (Play policy)
+        Task     : files the person picks (Storage Access Framework, no permission); READ_CALENDAR later, asked at runtime
+                   (task helper reads picked .ics / text files only; nothing sent)
+    -->
+    <!-- 3.7 live mode in the background: foreground service of type microphone (LiveService). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- 3.9 부엉이 곁에 (GuardService): a small foreground service all day, again after a restart. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- 3.8: every runtime permission and special access a
+         phone assistant can use is declared, so the person can turn each on from 권한 한눈에 > 모두 켜기. Declaring grants
+         nothing: runtime ones are asked, special ones are turned on by the person in Settings, computer-only ones need
+         `adb shell pm grant` from the owner's computer (Perms.kt). Ones no feature uses yet are said so on the screen. -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.WRITE_CONTACTS" />
+    <uses-permission android:name="android.permission.GET_ACCOUNTS" />
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
+    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+    <uses-permission android:name="android.permission.WRITE_CALL_LOG" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.RECEIVE_MMS" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+    <uses-permission android:name="android.permission.BODY_SENSORS" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" tools:targetApi="31" />
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" android:usesPermissionFlags="neverForLocation" tools:targetApi="33" />
+    <uses-permission android:name="android.permission.UWB_RANGING" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <!-- computer only (owner runs adb shell pm grant from their own computer; the app never grants itself) -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.READ_LOGS" tools:ignore="ProtectedPermissions" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <application
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+        <!-- 1.0: the home with three modes is the launcher; the six-part explanation stays one tap away. -->
+        <!-- 1.5: one screen, voice first. TalkActivity is the launcher; the 1.4 screens stay in the code but the app
+             no longer opens them (no switching between screens). -->
+        <activity
+            android:name=".TalkActivity"
+            android:windowSoftInputMode="adjustResize"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- 3.9 부엉이: answers the phone's assist action (Intent.ACTION_ASSIST "Perform assist action"). Whether One UI offers
+                 the app for the side key without a VoiceInteractionService is 확인 안 됨. -->
+            <intent-filter>
+                <action android:name="android.intent.action.ASSIST" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <service
+            android:name=".LiveService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+        <!-- 3.9: 부엉이 stays ready (specialUse: no microphone from the background; the person starts 라이브 on screen). -->
+        <service
+            android:name=".GuardService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Personal assistant kept ready by the user's choice; shows an ongoing notice with live-talk and stop buttons" />
+        </service>
+        <receiver android:name=".GuardService$Boot" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+        <!-- 2.0: phone control, turned on by the person in Settings > Accessibility. -->
+        <service
+            android:name=".ControlService"
+            android:label="@string/control_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/control_service" />
+        </service>
+        <!-- 3.8 phone files: content addresses for open_with / share_file (androidx FileProvider, not exported). -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
+        </provider>
+        <!-- 3.8: listed under notification access so the person can turn it on (reads nothing yet). -->
+        <service
+            android:name=".NoticeListener"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

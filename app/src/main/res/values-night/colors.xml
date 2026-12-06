@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark scheme of the same roles (values/colors.xml). Text pairs measured with the WCAG contrast formula. -->
+<resources>
+    <!-- 1.3: roles from one source colour, our ochre #B97F2B, by tone like Material 3 ("A single source color is used to
+         generate five key colors, which are used to make tonal palettes"; primary tone 40 / on primary 100 in light).
+         Made with our own tonal palette script; tone = CIELAB L*, our approximation of Material 3 tonal palettes. -->
+    <color name="bg">#1F1B16</color>
+    <color name="surface">#34302B</color>
+    <color name="surface_high">#4F453B</color>
+    <!-- Material 3 "surface container high" (neutral tone 17, same maths as the tones above), the dialog
+         container role on the dialogs spec page (m3.material.io/components/dialogs/specs, read 2026-11-30). -->
+    <color name="surface_container_high">#2E2924</color>
+    <color name="on_surface">#E8E1DB</color>
+    <color name="on_surface_var">#D1C4B8</color>
+    <color name="outline">#9A8F83</color>
+    <color name="divider">#4F453B</color>
+    <color name="primary">#FCBA64</color>
+    <color name="on_primary">#442B04</color>
+    <color name="primary_text">#FCBA64</color>
+    <color name="primary_container">#643F02</color>
+    <color name="on_primary_container">#FEDDB9</color>
+    <color name="stop">#F0664F</color>
+    <color name="on_stop">#241A1B</color>
+    <color name="ripple">#1FE8E1DB</color>
+    <color name="viewfinder">#0F0B0C</color>
+    <color name="on_viewfinder">#E9DED6</color>
+    <!-- 1.4 particle light: amber and lapis glass beads, brighter on the dark page (light adds up there) -->
+    <color name="orb_amber">#F2C27A</color>
+    <color name="orb_lapis">#6F8CF0</color>
+    <color name="ok">#7CC9A0</color>
+</resources>
